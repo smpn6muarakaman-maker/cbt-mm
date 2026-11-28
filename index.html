@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CBT Promax Assessment - SMP Negeri 6 Muara Kaman</title>
+  <title>CBT Promax Assessment</title>
   <!-- PWA Manifest Data URI -->
   <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22CBT%20Promax%20Assessment%22%2C%22short_name%22%3A%22CBT%20Promax%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%235d7359%22%7D' />
   <!-- Tailwind CSS CDN -->
@@ -262,7 +262,7 @@
   const SUPABASE_URL = "https://prbdvenurbhwmqdboeks.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_lHqVXIEJIWNoA6Q33z863Q_tiFXMk3j";
   const ADMIN_AUTH_EMAIL = "niateratak@gmail.com"; // Email Supabase Auth untuk login username: admin
-  
+
   const isSupabaseConfigured = !IS_PREVIEW && /^https?:\/\//i.test(SUPABASE_URL) && SUPABASE_ANON_KEY.length > 10;
   const supabase = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -2321,12 +2321,77 @@
 
   function renderBankSoalView() {
     const authMapels = getAuthorizedMapels();
-    const mapelCardTones = [
-      'from-emerald-100/85 to-teal-50 border-emerald-300 text-emerald-950',
-      'from-sky-100/85 to-blue-50 border-sky-300 text-sky-950',
-      'from-amber-100/85 to-orange-50 border-amber-300 text-amber-950',
-      'from-violet-100/85 to-purple-50 border-violet-300 text-violet-950',
-      'from-rose-100/85 to-pink-50 border-rose-300 text-rose-950'
+    const mapelCardStyles = [
+      {
+        bg: 'from-emerald-100/95 via-teal-50/95 to-cyan-100/90',
+        border: 'border-emerald-300/90',
+        title: 'text-emerald-950',
+        sub: 'text-emerald-800/90',
+        badge: 'bg-emerald-200/85 text-emerald-950 border-emerald-300',
+        pill: 'bg-white/80 text-emerald-900 border-emerald-200/80',
+        ring: 'ring-emerald-400/80 shadow-emerald-200/60',
+        icon: '🌿'
+      },
+      {
+        bg: 'from-sky-100/95 via-blue-50/95 to-indigo-100/90',
+        border: 'border-sky-300/90',
+        title: 'text-sky-950',
+        sub: 'text-sky-800/90',
+        badge: 'bg-sky-200/85 text-sky-950 border-sky-300',
+        pill: 'bg-white/80 text-sky-900 border-sky-200/80',
+        ring: 'ring-sky-400/80 shadow-sky-200/60',
+        icon: '📘'
+      },
+      {
+        bg: 'from-amber-100/95 via-orange-50/95 to-yellow-100/90',
+        border: 'border-amber-300/90',
+        title: 'text-amber-950',
+        sub: 'text-amber-800/90',
+        badge: 'bg-amber-200/85 text-amber-950 border-amber-300',
+        pill: 'bg-white/80 text-amber-900 border-amber-200/80',
+        ring: 'ring-amber-400/80 shadow-amber-200/60',
+        icon: '☀️'
+      },
+      {
+        bg: 'from-violet-100/95 via-purple-50/95 to-fuchsia-100/90',
+        border: 'border-violet-300/90',
+        title: 'text-violet-950',
+        sub: 'text-violet-800/90',
+        badge: 'bg-violet-200/85 text-violet-950 border-violet-300',
+        pill: 'bg-white/80 text-violet-900 border-violet-200/80',
+        ring: 'ring-violet-400/80 shadow-violet-200/60',
+        icon: '🔮'
+      },
+      {
+        bg: 'from-rose-100/95 via-pink-50/95 to-orange-100/90',
+        border: 'border-rose-300/90',
+        title: 'text-rose-950',
+        sub: 'text-rose-800/90',
+        badge: 'bg-rose-200/85 text-rose-950 border-rose-300',
+        pill: 'bg-white/80 text-rose-900 border-rose-200/80',
+        ring: 'ring-rose-400/80 shadow-rose-200/60',
+        icon: '🌸'
+      },
+      {
+        bg: 'from-teal-100/95 via-emerald-50/95 to-lime-100/90',
+        border: 'border-teal-300/90',
+        title: 'text-teal-950',
+        sub: 'text-teal-800/90',
+        badge: 'bg-teal-200/85 text-teal-950 border-teal-300',
+        pill: 'bg-white/80 text-teal-900 border-teal-200/80',
+        ring: 'ring-teal-400/80 shadow-teal-200/60',
+        icon: '🍃'
+      },
+      {
+        bg: 'from-indigo-100/95 via-sky-50/95 to-cyan-100/90',
+        border: 'border-indigo-300/90',
+        title: 'text-indigo-950',
+        sub: 'text-indigo-800/90',
+        badge: 'bg-indigo-200/85 text-indigo-950 border-indigo-300',
+        pill: 'bg-white/80 text-indigo-900 border-indigo-200/80',
+        ring: 'ring-indigo-400/80 shadow-indigo-200/60',
+        icon: '💠'
+      }
     ];
 
     const selectedMapelObj = state.filterSoalMapel
@@ -2353,7 +2418,7 @@
         <div class="glass-panel rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-sky-50/90 to-emerald-50/90">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Bank Butir Soal (6 Tipe Asesmen)</h2>
-            <p class="text-xs text-slate-600">Pilih kartu mata pelajaran di bawah untuk melihat atau menambah butir soal.</p>
+            <p class="text-xs text-slate-600">Pilih kartu mata pelajaran di bawah untuk melihat, mengelola, atau menambah butir soal.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btn-download-word-tpl" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-extrabold">📄 Template Word</button>
@@ -2362,18 +2427,84 @@
           </div>
         </div>
 
-        <!-- Kartu Toggle Mata Pelajaran Berwarna Pastel -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+        <!-- Kartu Toggle Mata Pelajaran Pastel (Grid 3 Kartu Memanjang Horizontal Per Baris, Anti-Terpotong) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch">
           ${authMapels.map((mp, idx) => {
-            const count = state.db.bank_soal.filter(s => s.mapel_id === mp.id).length;
+            const soalMapel = state.db.bank_soal.filter(s => s.mapel_id === mp.id);
             const active = selectedMapelObj?.id === mp.id;
-            const tone = mapelCardTones[idx % mapelCardTones.length];
+            const style = mapelCardStyles[idx % mapelCardStyles.length];
+
+            // Kelompokkan jumlah soal & total bobot berdasarkan target kelas (misal: 7a, 7b | 8a, 8b | 9a, 9b)
+            const groupMap = new Map();
+            soalMapel.forEach(item => {
+              const rawTargets = parseKelasString(item.kelas_target);
+              const normalizedKey = rawTargets.length > 0
+                ? rawTargets.map(k => k.trim()).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).join(', ')
+                : (mp.kelas_ampu || 'Semua Kelas');
+              if (!groupMap.has(normalizedKey)) {
+                groupMap.set(normalizedKey, { kelasLabel: normalizedKey, count: 0, bobot: 0 });
+              }
+              const entry = groupMap.get(normalizedKey);
+              entry.count += 1;
+              entry.bobot += (parseFloat(String(item.bobot ?? 0).replace(',', '.')) || 0);
+            });
+
+            const classGroups = [...groupMap.values()].sort((a, b) =>
+              a.kelasLabel.localeCompare(b.kelasLabel, undefined, { numeric: true })
+            );
+
             return `
               <button type="button" data-select-soal-mapel="${mp.id}"
-                class="p-3.5 rounded-2xl border text-left transition bg-gradient-to-br ${tone} ${active ? 'ring-2 ring-emerald-700 shadow-md scale-[1.01]' : 'opacity-85 hover:opacity-100'}">
-                <div class="text-[11px] font-mono font-bold opacity-75">${escapeHtml(mp.kode_mapel)}</div>
-                <div class="text-sm font-extrabold truncate">${escapeHtml(mp.nama_mapel)}</div>
-                <div class="text-[11px] font-bold mt-1">${count} Butir Soal • Kls ${escapeHtml(mp.kelas_ampu || '-')}</div>
+                class="group relative w-full h-full overflow-hidden p-3.5 rounded-2xl text-left border-2 transition-all duration-200 bg-gradient-to-br ${style.bg} ${style.border} shadow-xs flex flex-col justify-between gap-2.5 ${active ? `ring-4 ${style.ring} shadow-md` : 'opacity-95 hover:opacity-100 hover:shadow-md'}">
+                <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-white/45 blur-md pointer-events-none group-hover:scale-125 transition-transform"></div>
+
+                <!-- Baris Header Horizontal: Ikon, Kode Mapel, Status Terpilih & Nama Mapel -->
+                <div class="relative z-10 flex items-center gap-2.5 w-full">
+                  <div class="w-9 h-9 rounded-xl bg-white/85 border border-black/5 flex items-center justify-center text-base shrink-0 shadow-2xs">
+                    ${active ? '✅' : style.icon}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-1.5 mb-0.5">
+                      <span class="px-2 py-0.5 rounded-md border text-[10px] font-mono font-extrabold tracking-wide shrink-0 ${style.badge}">
+                        ${escapeHtml(mp.kode_mapel)}
+                      </span>
+                      ${active ? `<span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[9.5px] font-extrabold shrink-0">Terpilih</span>` : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold tracking-tight leading-snug break-words ${style.title}">
+                      ${escapeHtml(mp.nama_mapel)}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Baris Detail Horizontal Per Kelompok Kelas: Jumlah Soal, Bobot Nilai, & Kelas -->
+                <div class="relative z-10 w-full flex flex-col gap-1.5 text-[11px] font-bold ${style.sub}">
+                  ${classGroups.length === 0 ? `
+                    <div class="w-full px-2.5 py-2 rounded-xl bg-white/90 border border-black/5 flex flex-wrap items-center justify-between gap-1.5 shadow-2xs">
+                      <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                        <span class="font-extrabold">Jumlah Soal: 0</span>
+                        <span class="opacity-40">•</span>
+                        <span class="font-extrabold">Bobot: 0</span>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold break-words whitespace-normal leading-tight ${style.pill}">
+                        Kelas ${escapeHtml(mp.kelas_ampu || '-')}
+                      </span>
+                    </div>
+                  ` : classGroups.map(grp => {
+                    const cleanBobot = Math.round(grp.bobot * 1000) / 1000;
+                    return `
+                      <div class="w-full px-2.5 py-2 rounded-xl bg-white/90 border border-black/5 flex flex-wrap items-center justify-between gap-1.5 shadow-2xs">
+                        <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                          <span class="font-extrabold">Jumlah Soal: ${grp.count}</span>
+                          <span class="opacity-40">•</span>
+                          <span class="font-extrabold">Bobot: ${cleanBobot}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold break-words whitespace-normal leading-tight ${style.pill}">
+                          Kelas ${escapeHtml(grp.kelasLabel)}
+                        </span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
               </button>
             `;
           }).join('')}
@@ -3988,6 +4119,9 @@
 
       if (!state.modalSoalDraft) {
         const parsedPasangan = existing ? normalizePasanganJson(existing.pasangan_json) : [];
+        const parsedExistingBobot = existing && existing.bobot !== undefined && existing.bobot !== null
+          ? parseFloat(String(existing.bobot).replace(',', '.'))
+          : 10;
         state.modalSoalDraft = {
           mapel_id: mapelId,
           nomor_urut: existing ? (Number(existing.nomor_urut) || 1) : (state.db.bank_soal.filter(s => s.mapel_id === mapelId).length + 1),
@@ -3999,7 +4133,7 @@
           opsi_d: existing ? String(existing.opsi_d || '') : '',
           pasangan: parsedPasangan.length >= 2 ? parsedPasangan : [{ kiri: '', kanan: '' }, { kiri: '', kanan: '' }, { kiri: '', kanan: '' }],
           kunci_jawaban: existing ? String(existing.kunci_jawaban || '') : 'A',
-          bobot: existing ? (Number(existing.bobot) || 10) : 10,
+          bobot: !Number.isNaN(parsedExistingBobot) && parsedExistingBobot > 0 ? parsedExistingBobot : 10,
           topik: existing ? String(existing.topik || 'Umum') : 'Umum'
         };
       }
@@ -4141,8 +4275,8 @@
                 <input type="number" min="1" name="nomor_urut" value="${d.nomor_urut}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
               </div>
               <div>
-                <label class="block font-bold mb-1">Bobot</label>
-                <input type="number" min="1" name="bobot" value="${d.bobot}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+                <label class="block font-bold mb-1">Bobot (Desimal)</label>
+                <input type="text" inputmode="decimal" name="bobot" value="${d.bobot}" placeholder="Misal: 2.5" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
               </div>
             </div>
           </div>
@@ -4853,7 +4987,8 @@
       if (!f || !state.modalSoalDraft) return;
       state.modalSoalDraft.mapel_id = f.querySelector('[name="mapel_id"]')?.value || state.modalSoalDraft.mapel_id;
       state.modalSoalDraft.nomor_urut = Number(f.querySelector('[name="nomor_urut"]')?.value) || 1;
-      state.modalSoalDraft.bobot = Number(f.querySelector('[name="bobot"]')?.value) || 10;
+      const rawBobot = parseFloat(String(f.querySelector('[name="bobot"]')?.value || '').trim().replace(',', '.'));
+      state.modalSoalDraft.bobot = !Number.isNaN(rawBobot) && rawBobot > 0 ? Math.round(rawBobot * 1000) / 1000 : 10;
       state.modalSoalDraft.pertanyaan = f.querySelector('[name="pertanyaan"]')?.value || '';
       ['a', 'b', 'c', 'd'].forEach(l => {
         const inp = f.querySelector(`[name="opsi_${l}"]`);
